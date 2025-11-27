@@ -1,0 +1,30 @@
+1. 
+
+private fun insertToStore(fileInfo: FileInfo, contentUri: Uri, contentValues: ContentValues) {
+        executor.execute {
+            val insertedUri = contentResolver.insert(contentUri,
+                contentValues)
+            insertedUri?.let {
+                val inputStream =
+                    contentResolver.openInputStream(fileInfo.uri)
+                val outputStream =
+                    contentResolver.openOutputStream(insertedUri)
+                IOUtils.copy(inputStream, outputStream)
+            }
+        }
+    }
+
+line 54 - 76 in code
+
+2.
+uri -> refers to source file to write into MediaStore
+relativePath -> where image will be stored in MediaStore
+
+3.
+- User takes photo -> openImageCapture()
+- App generates a temporary file -> generatePhotoUri()
+- Camera receives uri and writes the captured photo -> TakePicture()
+- insertImageToStore(photoInfo)
+- generateImageContentValues()
+- insertToStore()
+- File is copied from private to MediaStore -> IOUtils.copy(inputStream, outputStream)
